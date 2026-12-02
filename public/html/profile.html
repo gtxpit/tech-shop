@@ -8,13 +8,31 @@
   </head>
   <body>
     <div class="settings">
-      <span>Привет!Введи свое имя</span>
+      <span>Привет! Введи свое имя</span>
       <input type="text" class="name" placeholder="Введите имя" />
       <button id="saveBtn">Сохранить</button>
     </div>
-    <div class="mini-profile">
-      <div class="result"></div>
+
+    <div class="result"></div>
+    <button class="rename" style="display: none">Поменять имя?</button>
+    <div class="main-content">
+      <form action="" id="addProductForm">
+        <input
+          type="text"
+          class="title"
+          placeholder="Введите название товара"
+          required
+        />
+        <input type="text" class="price" placeholder="Цена" required />
+        <input type="file" class="image" accept="image/*" required />
+        <button class="submit">Подтвердить отправку товара</button>
+      </form>
+      <h2>Мои товары</h2>
+
+      <div class="my-products-grid" id="myProductsGrid"></div>
     </div>
+    <button class="remove-item">Удалить все выбранные товары?</button>
     <script src="../script/profile.js"></script>
+    <script src="../script/products.js"></script>
   </body>
 </html>
