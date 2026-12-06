@@ -104,6 +104,7 @@ img {
 .item:hover {
   background-color: #adb1b7;
   opacity: 0, 5;
+  cursor: pointer;
 }
 
 .newDiv {
@@ -131,4 +132,3 @@ img {
   opacity: 0, 5;
   background-color: rgb(228, 182, 126);
 }
-  

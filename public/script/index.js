@@ -12,12 +12,17 @@ async function fetchCard() {
       const card = template.cloneNode(true);
       card.removeAttribute("id");
       card.style.display = "flex";
-
       card.querySelector(".product-title").textContent = product.title;
       card.querySelector(".product-price").textContent = `${product.price} ₽`;
 
       const img = card.querySelector(".product-image");
       img.src = product.image || "/no-photo.png";
+      card.addEventListener("click", (e) => {
+        if (e.target.classList.contains("buy-btn")) {
+          return;
+        }
+        window.location.href = `/html/product.html?id=${product.id}`;
+      });
 
       grid.appendChild(card);
     });

@@ -1,22 +1,22 @@
 body {
   font-family: sans-serif;
-  background-color: #eaeaec; 
+  background-color: #eaeaec;
   margin: 20px;
 }
 
 .result {
   margin-bottom: 10px;
-    font-family:fantasy;
+  font-family: fantasy;
   font-size: 24px;
 }
 .settings {
+  flex-direction: column;
   display: flex;
   align-items: center;
   gap: 10px;
   margin-bottom: 20px;
 }
 
-/* Форма добавления */
 #addProductForm {
   display: flex;
   flex-direction: column;
@@ -29,10 +29,10 @@ body {
   margin-bottom: 30px;
 }
 .check {
-  width: 25px; 
-  height: 25px; 
+  width: 25px;
+  height: 25px;
   cursor: pointer;
-  accent-color: #1e2a36; 
+  accent-color: #1e2a36;
 }
 /* Поля ввода */
 input {
@@ -40,7 +40,7 @@ input {
   border-radius: 8px;
   border: 1px solid #ccc;
   width: 100%;
-  box-sizing: border-box; 
+  box-sizing: border-box;
 }
 
 /* Кнопки */
@@ -76,6 +76,11 @@ button:hover {
   align-items: center;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
 }
+.item:hover {
+  background-color: #adb1b7;
+  opacity: 0, 5;
+  cursor: pointer;
+}
 
 .product-image {
   width: 100%;
@@ -97,5 +102,9 @@ button:hover {
 }
 
 .rename {
-    margin-bottom: 10px;
+  margin-bottom: 10px;
+}
+
+input {
+  width: max-content;
 }

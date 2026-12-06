@@ -27,3 +27,13 @@ document.addEventListener("DOMContentLoaded", () => {
     renameBtn.style.display = "inline-block";
   });
 });
+
+const input = document.querySelector("input");
+const btn = document.querySelector("#saveBtn");
+
+input.addEventListener("keydown", (event) => {
+  if (event.key === "Enter") {
+    event.preventDefault();
+    btn.click();
+  }
+});

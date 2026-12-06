@@ -58,14 +58,22 @@ document.addEventListener("DOMContentLoaded", () => {
 
     grid.innerHTML = "";
     myProducts.forEach((product) => {
-      grid.innerHTML += `
-        <div class="item">
-          <img class="product-image" src="${product.image || "/no-photo.png"}" />
-          <h3 class="product-title">${product.title}</h3>
-          <p class="product-price">${product.price} ₽</p>
-          <input type="checkbox" class="check" data-id="${product.id}">
-        </div>
+      const card = document.createElement("div");
+      card.className = "item";
+
+      card.innerHTML = `
+        <img class="product-image" src="${product.image || "/no-photo.png"}" />
+        <h3 class="product-title">${product.title}</h3>
+        <p class="product-price">${product.price} ₽</p>
+        <input type="checkbox" class="check" data-id="${product.id}">
       `;
+
+      card.addEventListener("click", (e) => {
+        if (e.target.classList.contains("check")) return;
+
+        window.location.href = `/html/product.html?id=${product.id}`;
+      });
+      grid.appendChild(card);
     });
 
     document.querySelectorAll(".check").forEach((checkbox) => {
