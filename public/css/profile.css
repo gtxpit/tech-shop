@@ -34,7 +34,6 @@ body {
   cursor: pointer;
   accent-color: #1e2a36;
 }
-/* Поля ввода */
 input {
   padding: 10px;
   border-radius: 8px;
@@ -43,7 +42,6 @@ input {
   box-sizing: border-box;
 }
 
-/* Кнопки */
 button {
   padding: 10px 15px;
   border-radius: 8px;

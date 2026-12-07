@@ -4,9 +4,25 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Продукт</title>
+    <link rel="stylesheet" href="../css/product.css" />
   </head>
   <body>
-    
-    <script type="module" src="../script/productsCard.js"></script>
+    <div class="header">
+      <div class="goHome">
+        <a href="/" class="button" id="button">TECH-SHOP</a>
+      </div>
+    </div>
+
+    <div class="product-container" id="productPage">
+      <img class="product-image-large" id="pImage" src="" alt="Товар" />
+      <div class="product-info">
+        <h1 id="pTitle">Загрузка...</h1>
+        <p class="price" id="pPrice"></p>
+        <p id="pDesc"></p>
+        <button class="buy-btn-large">Купить</button>
+      </div>
+    </div>
+
+    <script src="../script/productsCard.js"></script>
   </body>
 </html>
