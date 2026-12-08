@@ -13,10 +13,10 @@ export const getProducts = async (req: Request, res: Response) => {
 
 export const addProduct = async (req: Request, res: Response) => {
   try {
-    const { title, price, image, authorId } = req.body;
+    const { title, price, image, authorId, description } = req.body;
     const result = await pool.query(
-      'INSERT INTO "Product" (title, price, image, "authorId") VALUES ($1, $2, $3, $4) RETURNING id',
-      [title, price, image, authorId],
+      'INSERT INTO "Product" (title, price, image, "authorId", description) VALUES ($1, $2, $3, $4, $5) RETURNING id',
+      [title, price, image, authorId, description],
     );
     res.status(201).json({ success: true, id: result.rows[0].id });
   } catch (error) {

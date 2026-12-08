@@ -17,10 +17,10 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     document.getElementById("pImage").src = product.image || "/no-photo.png";
     document.getElementById("pTitle").textContent = product.title;
+    document.title = product.title;
     document.getElementById("pPrice").textContent = `${product.price} ₽`;
     document.getElementById("pDesc").textContent =
       product.description || "Описание отсутствует";
-
   } catch (error) {
     console.error(error);
     document.getElementById("pTitle").textContent = "Товар не найден";

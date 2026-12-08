@@ -25,6 +25,7 @@ document.addEventListener("DOMContentLoaded", () => {
         body: JSON.stringify({
           title: document.querySelector(".title").value,
           price: Number(document.querySelector(".price").value),
+          description: document.querySelector(".description").value,
           image,
           authorId: Number(authorId),
         }),
