@@ -7,6 +7,8 @@ img {
 }
 
 .product-container {
+background-color: rgba(248, 170, 121, 0.5);
+  border-radius: 15px;
   margin-top: 5px;
   display: flex;
   flex-direction: column;
