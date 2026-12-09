@@ -30,6 +30,7 @@ test('Полный тест профиля: вход, добавление, см
 
   await page.locator('.title').fill(productName)
   await page.locator('.price').fill('9999')
+  await page.locator('.description').fill('Это тестовое описание товара') 
   
   await page.locator('.image').setInputFiles({
     name: 'test.png',
