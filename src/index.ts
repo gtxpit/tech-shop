@@ -3,7 +3,7 @@ import { register, login } from "./routes/auth.ts";
 import { getProducts, addProduct, deleteProduct } from "./routes/products.ts";
 import { pool } from "./db.ts";
 const app = express();
-app.use(express.json({ limit: "10mb" }));
+app.use(express.json());
 app.use(express.static("public"));
 
 app.post("/api/register", register);

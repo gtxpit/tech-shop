@@ -40,4 +40,4 @@ export const login = async (req: Request, res: Response) => {
     console.error(error);
     res.status(500).json({ error: "Ошибка сервера" });
   }
-};
+}

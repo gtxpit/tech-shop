@@ -1,58 +1,105 @@
 body {
   color: #2e3238;
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
+  background-color: #f4f4f5;
+  margin: 0;
+  padding: 0;
 }
 
-img {
-  max-width: 350px;
-}
-
-.product-container {
-background-color: rgba(248, 170, 121, 0.5);
-  border-radius: 15px;
-  margin-top: 5px;
+/* --- ШАПКА --- */
+.header {
   display: flex;
-  flex-direction: column;
+  justify-content: space-between; /* Кнопка слева, профиль справа */
+  align-items: center;
+  padding: 10px 20px;
+  background-color: white;
+  border-bottom: 1px solid #eee;
+}
+
+.goHome a {
+  text-decoration: none;
+  color: #fc6e51;
+  font-weight: bold;
+  font-size: 20px;
+}
+
+/* --- ПРОФИЛЬ --- */
+.mini-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.mini-profile img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #fc6e51;
+  transition: border-color 0.2s;
+}
+
+.mini-profile:hover img {
+  border-color: #fb5a39;
+}
+
+/* Кнопка смены темы */
+button[popovertarget] {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  background: white;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+/* --- КОНТЕНТ ТОВАРА --- */
+.product-container {
+  background-color: rgba(248, 170, 121, 0.2);
+  border-radius: 15px;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
   gap: 40px;
   padding: 40px;
   max-width: 1200px;
-  margin: 0 auto;
+  margin: 40px auto;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
 }
 
-.goHome {
-  padding: 30px;
+.product-image-large {
+  max-width: 400px;
+  height: auto;
+  border-radius: 10px;
 }
 
-.button {
-  padding: 16px 42px;
-  border-radius: 3px;
-  box-shadow: 0px 0px 12px -2px rgba(0, 0, 0, 0.5);
-  line-height: 1.25;
-  background: #fc6e51;
-  text-decoration: none;
-  user-select: none;
-  color: white;
-  font-size: 16px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  position: relative;
-  transition: background-color 0.6s ease;
-  overflow: hidden;
-}
-
-.button:hover,
-.button:focus {
-  background: #fb5a39;
+.product-info {
+  display: flex;
+  flex-direction: column;
 }
 
 #pTitle {
   font-size: 32px;
-  margin-bottom: 5px;
+  margin-top: 0;
+  margin-bottom: 10px;
 }
 
 #pPrice {
   font-size: 28px;
   color: #e74c3c;
   font-weight: bold;
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+
+#pDesc {
+  font-size: 16px;
+  line-height: 1.6;
+  margin-bottom: 20px;
 }
 
 .buy-btn-large {
@@ -65,8 +112,17 @@ background-color: rgba(248, 170, 121, 0.5);
   font-weight: 500;
   cursor: pointer;
   transition: background-color 0.2s ease;
+  width: fit-content;
 }
 
 .buy-btn-large:hover {
   background-color: #333;
+}
+
+@media (max-width: 768px) {
+  .product-container {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
 }
