@@ -1,5 +1,5 @@
-bd:
-	docker exec -it testprisma-postgres-1 psql -U postgres -d shop_db
+db:
+	sudo -u postgres psql -d shop_db
 
 dev:
 	npm run dev
@@ -9,8 +9,15 @@ lint:
 
 test:
 	npx playwright test
-users:
-	docker exec -it testprisma-postgres-1 psql -U postgres -d shop_db -c "SELECT id, email, name FROM \"User\";"
 
-stats:
-	docker exec -it testprisma-postgres-1 psql -U postgres -d shop_db -c "SELECT u.name, COUNT(p.id) as products FROM \"User\" u LEFT JOIN \"Product\" p ON u.id = p.\"authorId\" GROUP BY u.name;"
+products:
+	sudo -u postgres psql -d shop_db -c "SELECT id, title, price FROM \"Product\";"
+
+users:
+	sudo -u postgres psql -d shop_db -c "SELECT id, email, name FROM \"User\";"
+
+clean-test-users:
+	sudo -u postgres psql -d shop_db -c "DELETE FROM \"User\" WHERE email LIKE 'profile_test_%';"
+
+passwords:
+	sudo -u postgres psql -d shop_db -c "SELECT id, email, password FROM \"User\";"
