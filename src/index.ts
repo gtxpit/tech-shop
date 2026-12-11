@@ -34,4 +34,10 @@ app.get("/", (req, res) => {
   res.sendFile(process.cwd() + "/public/html/index.html");
 });
 
-app.listen(3000, () => console.log("Сервер: http://localhost:3000"));
+
+if (process.env.NODE_ENV !== "production") {
+  app.listen(3000, () => console.log("Сервер: http://localhost:3000"));
+}
+
+
+export default app;
