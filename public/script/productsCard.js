@@ -12,18 +12,37 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     const product = await res.json();
 
-    document.getElementById("pImage").src = product.image || "/no-photo.png";
-    document.getElementById("pTitle").textContent = product.title;
-    document.title = product.title;
-    document.getElementById("pPrice").textContent = `${product.price} ₽`;
-    document.getElementById("pDesc").textContent =
-      product.description || "Описание отсутствует";
+    const pImage = document.getElementById("pImage");
+    const pTitle = document.getElementById("pTitle");
+    const pPrice = document.getElementById("pPrice");
+    const pDesc = document.getElementById("pDesc");
+
+    if (pImage) {
+      pImage.src = product.image || "/no-photo.png";
+    }
+    if (pTitle) {
+      pTitle.textContent = product.title;
+    }
+    if (pPrice) {
+      pPrice.textContent = `${product.price} ₽`;
+    }
+    if (pDesc) {
+      pDesc.textContent = product.description || "Описание отсутствует";
+    }
 
     const buyBtn = document.querySelector(".buy-btn-large");
+    if (buyBtn) {
+      buyBtn.addEventListener("click", () => {
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+        cart.push(product);
+        localStorage.setItem("cart", JSON.stringify(cart));
+        alert("Товар добавлен в корзину!");
+      });
+    }
   } catch (error) {
     console.error(error);
-    document.getElementById("pTitle").textContent = "Товар не найден";
-    document.getElementById("pPrice").textContent = "";
+    const pTitle = document.getElementById("pTitle");
+    if (pTitle) pTitle.textContent = "Товар не найден";
   }
 });
 
@@ -36,5 +55,3 @@ function profileClick() {
   }
 }
 profileClick();
-
-

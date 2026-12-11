@@ -43,7 +43,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const userId = localStorage.getItem("userId");
 
     if (!userId) {
-      grid.innerHTML = "<p>Войдите, чтобы увидеть свои товары</p>";
+      grid.textContent = "Войдите, чтобы увидеть свои товары";
       return;
     }
 
@@ -53,27 +53,42 @@ document.addEventListener("DOMContentLoaded", () => {
     );
 
     if (myProducts.length === 0) {
-      grid.innerHTML = "<p>Вы пока ничего не добавили</p>";
+      grid.textContent = "Вы пока ничего не добавили";
       return;
     }
 
-    grid.innerHTML = "";
     myProducts.forEach((product) => {
       const card = document.createElement("div");
       card.className = "item";
 
-      card.innerHTML = `
-        <img class="product-image" src="${product.image || "/no-photo.png"}" />
-        <h3 class="product-title">${product.title}</h3>
-        <p class="product-price">${product.price} ₽</p>
-        <input type="checkbox" class="check" data-id="${product.id}">
-      `;
+      const img = document.createElement("img");
+      img.className = "product-image";
+      img.src = product.image || "/no-photo.png";
+      img.alt = "Товар";
+
+      const title = document.createElement("h3");
+      title.className = "product-title";
+      title.textContent = product.title;
+
+      const price = document.createElement("p");
+      price.className = "product-price";
+      price.textContent = `${product.price} ₽`;
+
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.className = "check";
+      checkbox.dataset.id = product.id;
+
+      card.appendChild(img);
+      card.appendChild(title);
+      card.appendChild(price);
+      card.appendChild(checkbox);
 
       card.addEventListener("click", (e) => {
         if (e.target.classList.contains("check")) return;
-
         window.location.href = `/html/product.html?id=${product.id}`;
       });
+
       grid.appendChild(card);
     });
 
