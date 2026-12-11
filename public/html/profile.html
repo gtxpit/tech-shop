@@ -3,42 +3,39 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>profile</title>
+    <title>Профиль - Tech-Shop</title>
     <link rel="stylesheet" href="../css/profile.css" />
     <link rel="icon" href="/favicon.svg" type="image/x-icon" />
   </head>
   <body>
-    <div class="settings">
-      <span>Привет! Введи свое имя</span>
-      <input type="text" class="name" placeholder="Введите имя" />
-      <button id="saveBtn">Сохранить</button>
-    </div>
-
-    <div class="result"></div>
-    <button class="rename" style="display: none">Поменять имя?</button>
-    <div class="main-content">
-      <form action="" id="addProductForm">
-        <input
-          type="text"
-          class="title"
-          placeholder="Введите название товара"
-          required
-        />
-        <input type="text" class="price" placeholder="Цена" required />
-        <input
-          type="text"
-          class="description"
-          placeholder="Описание"
-          required
-        />
-        <input type="file" class="image" accept="image/*" required />
-        <button class="submit">Подтвердить отправку товара</button>
-      </form>
+    <div class="goHome"><a href="/" class="button">На главную</a></div>
+    <div class="left-side">
       <h2>Мои товары</h2>
+      
+      <form id="addProductForm">
+        <input type="text" class="title" placeholder="Название товара" required />
+        <input type="number" class="price" placeholder="Цена" required />
+        <input type="text" class="description" placeholder="Описание" required />
+        <input type="file" class="image" accept="image/*" required />
+        <button class="submit">Добавить товар</button>
+      </form>
 
       <div class="my-products-grid" id="myProductsGrid"></div>
+      
+      <button class="remove-item">Удалить все выбранные</button>
     </div>
-    <button class="remove-item">Удалить все выбранные товары?</button>
+
+    <div class="right-side">
+      <div class="profile-card">
+        <div class="result">Привет!</div>
+        <button class="rename">Изменить имя</button>
+        <div class="settings">
+          <span>Ваше имя:</span>
+          <input type="text" class="name" placeholder="Введите имя" />
+          <button id="saveBtn">Сохранить</button>
+        </div>
+      </div>
+    </div>
     <script src="../script/profile.js"></script>
     <script src="../script/products.js"></script>
   </body>
