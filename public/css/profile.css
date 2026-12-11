@@ -3,7 +3,13 @@
   margin: 0;
   padding: 0;
 }
+body.dark {
+  background: radial-gradient(circle at top, #2b3a4a 0%, #10151a 100%);
+}
 
+body.dark h2 {
+  color: #ffffff; 
+}
 body {
   font-family: Arial, Helvetica, sans-serif;
   background: radial-gradient(circle at top, #fdfbf7 0%, #f4e8d1 100%);
@@ -111,7 +117,7 @@ h2 {
 }
 
 .profile-card {
-  background: #f0e6d2; 
+  background: #f0e6d2;
   padding: 40px;
   border-radius: 12px;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
@@ -128,7 +134,7 @@ h2 {
   border-radius: 8px;
   font-weight: bold;
   font-size: 18px;
-  margin-bottom: 120px;
+  margin-bottom: 20px;
 }
 
 .result {
@@ -176,4 +182,22 @@ h2 {
   border: none;
   border-radius: 8px;
   cursor: pointer;
+}
+
+.goHome {
+  max-height: max-content;
+  display: flex;
+  flex-direction: column;
+}
+
+#changeTheme {
+  padding: 12px 20px;
+  background-color: #f2c94c;
+  color: #1a1a1a;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+  border: none;
 }

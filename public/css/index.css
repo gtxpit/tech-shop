@@ -4,6 +4,10 @@
   padding: 0;
 }
 
+body.dark {
+  background: radial-gradient(circle at top, #2b3a4a 0%, #10151a 100%);
+}
+
 body {
   font-family: Arial, Helvetica, sans-serif;
   background: radial-gradient(circle at top, #fdfbf7 0%, #f4e8d1 100%);
@@ -16,12 +20,11 @@ body {
   justify-content: space-between;
   align-items: center;
   padding: 16px 30px;
-  background-color: #e8dcc8; 
+  background-color: #e8dcc8;
   border-bottom: 1px solid #d4c8b4;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05); 
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
   margin-bottom: 30px;
 }
-
 
 .goHome a {
   font-size: 24px;

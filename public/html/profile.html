@@ -8,20 +8,33 @@
     <link rel="icon" href="/favicon.svg" type="image/x-icon" />
   </head>
   <body>
-    <div class="goHome"><a href="/" class="button">На главную</a></div>
+    <div class="goHome">
+      <a href="/" class="button">На главную</a>
+      <button id="changeTheme">Сменить тему</button>
+    </div>
     <div class="left-side">
       <h2>Мои товары</h2>
-      
+
       <form id="addProductForm">
-        <input type="text" class="title" placeholder="Название товара" required />
+        <input
+          type="text"
+          class="title"
+          placeholder="Название товара"
+          required
+        />
         <input type="number" class="price" placeholder="Цена" required />
-        <input type="text" class="description" placeholder="Описание" required />
+        <input
+          type="text"
+          class="description"
+          placeholder="Описание"
+          required
+        />
         <input type="file" class="image" accept="image/*" required />
         <button class="submit">Добавить товар</button>
       </form>
 
       <div class="my-products-grid" id="myProductsGrid"></div>
-      
+
       <button class="remove-item">Удалить все выбранные</button>
     </div>
 
@@ -38,5 +51,6 @@
     </div>
     <script src="../script/profile.js"></script>
     <script src="../script/products.js"></script>
+    <script src="../script/theme.js"></script>
   </body>
 </html>
