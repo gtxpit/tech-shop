@@ -52,12 +52,12 @@ function renderProduct(product) {
   }
 }
 
-function cacheProduct(id, product) {
+export function cacheProduct(id, product) {
   localStorage.setItem(`product_${id}`, JSON.stringify(product));
   localStorage.setItem(`product_${id}_time`, Date.now());
 }
 
-function getCachedProduct(id) {
+export function getCachedProduct(id) {
   const cached = localStorage.getItem(`product_${id}`);
   const cacheTime = localStorage.getItem(`product_${id}_time`);
 
