@@ -1,7 +1,6 @@
-import type { Request, Response } from "express";
-import { pool } from "../db.ts";
+import { pool } from "../db.js";
 
-export const getProducts = async (req: Request, res: Response) => {
+export const getProducts = async (req, res) => {
   try {
     const result = await pool.query('SELECT * FROM "Product" ORDER BY id DESC');
     res.json(result.rows);
@@ -11,7 +10,7 @@ export const getProducts = async (req: Request, res: Response) => {
   }
 };
 
-export const addProduct = async (req: Request, res: Response) => {
+export const addProduct = async (req, res) => {
   try {
     const { title, price, image, authorId, description } = req.body;
     const result = await pool.query(
@@ -25,7 +24,7 @@ export const addProduct = async (req: Request, res: Response) => {
   }
 };
 
-export const deleteProduct = async (req: Request, res: Response) => {
+export const deleteProduct = async (req, res) => {
   const { id } = req.params;
   await pool.query('DELETE FROM "Product" WHERE id = $1', [id]);
   res.json({ success: true });

@@ -1,8 +1,7 @@
-import type { Request, Response } from "express";
 import bcrypt from "bcrypt";
-import { pool } from "../db.ts";
+import { pool } from "../db.js";
 
-export const register = async (req: Request, res: Response) => {
+export const register = async (req, res) => {
   try {
     const { name, email, password } = req.body;
     const check = await pool.query('SELECT id FROM "User" WHERE email = $1', [
@@ -23,7 +22,7 @@ export const register = async (req: Request, res: Response) => {
   }
 };
 
-export const login = async (req: Request, res: Response) => {
+export const login = async (req, res) => {
   try {
     const { email, password } = req.body;
     const result = await pool.query('SELECT * FROM "User" WHERE email = $1', [
@@ -40,4 +39,4 @@ export const login = async (req: Request, res: Response) => {
     console.error(error);
     res.status(500).json({ error: "Ошибка сервера" });
   }
-}
+};
