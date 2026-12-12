@@ -1,5 +1,5 @@
 {
   "runtime": "node_web",
-  "startCommand": "npx tsx src/index.ts",
+  "startCommand": "node src/index.js",
   "port": 3000
 }
