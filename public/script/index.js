@@ -1,18 +1,13 @@
+import { cache } from "./cache.js";
+
 async function fetchCard() {
   const grid = document.querySelector(".grid");
   const template = document.getElementById("productTemplate");
 
-  const cached = localStorage.getItem("productsCache");
-  if (cached) {
-    render(JSON.parse(cached));
-    return null;
-  }
-
   try {
-    const response = await fetch("/api/products");
-    const products = await response.json();
-
-    localStorage.setItem("productsCache", JSON.stringify(products));
+    const products = await cache("productsCache", () =>
+      fetch("/api/products").then((response) => response.json())
+    );
 
     render(products);
   } catch (error) {

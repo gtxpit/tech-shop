@@ -1,3 +1,5 @@
+import { cache } from "./cache.js";
+
 document.addEventListener("DOMContentLoaded", async () => {
   const id = new URLSearchParams(window.location.search).get("id");
 
@@ -6,21 +8,10 @@ document.addEventListener("DOMContentLoaded", async () => {
     return;
   }
 
-  const cached = getCachedProduct(id);
-  if (cached) {
-    renderProduct(cached);
-    return;
-  }
-
   try {
-    const res = await fetch(`/api/products/${id}`);
-    if (!res.ok) {
-      throw new Error("Товар не найден");
-    }
-
-    const product = await res.json();
-
-    cacheProduct(id, product);
+    const product = await cache(`product_${id}`, () =>
+      fetch(`/api/products/${id}`).then((res) => res.json())
+    );
 
     renderProduct(product);
   } catch (error) {
@@ -50,25 +41,6 @@ function renderProduct(product) {
       alert("Товар добавлен в корзину!");
     });
   }
-}
-
-export function cacheProduct(id, product) {
-  localStorage.setItem(`product_${id}`, JSON.stringify(product));
-  localStorage.setItem(`product_${id}_time`, Date.now());
-}
-
-export function getCachedProduct(id) {
-  const cached = localStorage.getItem(`product_${id}`);
-  const cacheTime = localStorage.getItem(`product_${id}_time`);
-
-  if (!cached || !cacheTime) {
-    return null;
-  }
-  if (Date.now() - Number(cacheTime) > 5 * 60 * 1000) {
-    return null;
-  }
-
-  return JSON.parse(cached);
 }
 
 function profileClick() {
