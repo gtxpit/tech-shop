@@ -1,7 +1,7 @@
 import express from "express";
-import { register, login } from "./routes/auth.ts";
-import { getProducts, addProduct, deleteProduct } from "./routes/products.ts";
-import { pool } from "./db.ts";
+import { register, login } from "./routes/auth.js";
+import { getProducts, addProduct, deleteProduct } from "./routes/products.js";
+import { pool } from "./db.js";
 const app = express();
 app.use(express.json({ limit: "10mb" }));
 app.use(express.static("public"));
