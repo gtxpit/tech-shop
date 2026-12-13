@@ -38,6 +38,12 @@ input.addEventListener("keydown", (event) => {
   }
 });
 
+const logoutBtn = document.getElementById("logoutBtn");
 
-
-
+if (logoutBtn) {
+  logoutBtn.addEventListener("click", () => {
+    localStorage.removeItem("userId");
+    localStorage.removeItem("userName");
+    window.location.href = "/";
+  });
+}

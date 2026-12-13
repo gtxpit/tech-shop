@@ -36,14 +36,20 @@ async function fetchCard() {
   }
 }
 
-document.addEventListener("DOMContentLoaded", fetchCard);
+document.addEventListener("DOMContentLoaded", () => {
+  fetchCard();
 
-function profileClick() {
+  const userId = localStorage.getItem("userId");
+  const loginLink = document.querySelector(".mini-profile .button"); // Наша кнопка "Войти"
+
+  if (userId && loginLink) {
+    loginLink.style.display = "none";
+  }
+
   const avatar = document.getElementById("avatarBtn");
   if (avatar) {
     avatar.addEventListener("click", () => {
       window.location.href = "../html/profile.html";
     });
   }
-}
-profileClick();
+});
