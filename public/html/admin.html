@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Настройка сайта</title>
+    <link rel="stylesheet" href="../css/admin.css" />
+    <link rel="stylesheet" href="../css/index.css" />
+  </head>
+  <body>
+    <body>
+      <div class="goHome">
+        <a href="/" class="button">На главную</a>
+      </div>
+
+
+      <div class="stats">
+        <div class="stat-card">
+          <span class="stat-label">Всего товаров</span>
+          <span class="stat-value" id="statProducts">0</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Всего пользователей</span>
+          <span class="stat-value" id="statUsers">0</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Общая стоимость</span>
+          <span class="stat-value" id="statTotal">0 ₽</span>
+        </div>
+      </div>
+
+      
+      <h2>Все товары</h2>
+      <div class="my-products-grid" id="allProductsGrid"></div>
+
+      <script type="module" src="/script/admin.js"></script>
+    </body>
+  </body>
+</html>

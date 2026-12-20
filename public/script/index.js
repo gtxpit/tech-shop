@@ -40,7 +40,7 @@ document.addEventListener("DOMContentLoaded", () => {
   fetchCard();
 
   const userId = localStorage.getItem("userId");
-  const loginLink = document.querySelector(".mini-profile .button"); // Наша кнопка "Войти"
+  const loginLink = document.querySelector(".mini-profile .button"); 
 
   if (userId && loginLink) {
     loginLink.style.display = "none";

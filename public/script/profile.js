@@ -47,3 +47,20 @@ if (logoutBtn) {
     window.location.href = "/";
   });
 }
+
+const userId = localStorage.getItem("userId");
+
+if (logoutBtn && !userId) {
+  logoutBtn.style.display = "none";
+}
+
+if (userId) {
+  fetch(`/api/users/${userId}`)
+    .then((r) => r.json())
+    .then((user) => {
+      if (user.is_admin) {
+        const adminLink = document.getElementById("adminLink");
+        if (adminLink) adminLink.style.display = "inline-block";
+      }
+    });
+}

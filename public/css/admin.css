@@ -1,0 +1,24 @@
+body {
+  background-color: antiquewhite;
+}
+
+.product-image {
+  max-width: 350px;
+}
+
+.my-products-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px; 
+  padding: 20px;
+  max-width: 1200px; /
+}
+
+a.button {
+  background-color:#e2b93b;
+  padding: 5px;
+  margin-left: 10px;
+  margin-top:10px;
+  margin-bottom: 10px;
+}
+

@@ -25,7 +25,32 @@ export const addProduct = async (req, res) => {
 };
 
 export const deleteProduct = async (req, res) => {
-  const { id } = req.params;
-  await pool.query('DELETE FROM "Product" WHERE id = $1', [id]);
-  res.json({ success: true });
+  try {
+    const { id } = req.params;
+    const { userId } = req.body;
+
+    const userRes = await pool.query(
+      'SELECT is_admin FROM "User" WHERE id = $1',
+      [userId],
+    );
+    const isAdmin = userRes.rows[0]?.is_admin;
+
+    if (!isAdmin) {
+      const prodRes = await pool.query(
+        'SELECT "authorId" FROM "Product" WHERE id = $1',
+        [id],
+      );
+      const authorId = prodRes.rows[0]?.authorId;
+
+      if (authorId !== Number(userId)) {
+        return res.status(403).json({ error: "Нельзя удалить чужой товар" });
+      }
+    }
+
+    await pool.query('DELETE FROM "Product" WHERE id = $1', [id]);
+    res.json({ success: true });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ error: "Ошибка сервера" });
+  }
 };

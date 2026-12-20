@@ -236,3 +236,6 @@ h2 {
   transition: background-color 0.2s;
 }
 
+.product-image:hover {
+  cursor: pointer;
+}
