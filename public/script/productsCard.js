@@ -10,7 +10,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   try {
     const product = await cache(`product_${id}`, () =>
-      fetch(`/api/products/${id}`).then((res) => res.json())
+      fetch(`/api/products/${id}`).then((res) => res.json()),
     );
 
     renderProduct(product);
@@ -33,14 +33,20 @@ function renderProduct(product) {
   if (pDesc) pDesc.textContent = product.description || "Описание отсутствует";
 
   const buyBtn = document.querySelector(".buy-btn-large");
-  if (buyBtn) {
-    buyBtn.addEventListener("click", () => {
-      let cart = JSON.parse(localStorage.getItem("cart")) || [];
-      cart.push(product);
-      localStorage.setItem("cart", JSON.stringify(cart));
-      alert("Товар добавлен в корзину!");
-    });
-  }
+  buyBtn.addEventListener("click", () => {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    const existing = cart.find((item) => item.id === product.id);
+
+    if (existing) {
+      existing.quantity = (existing.quantity || 1) + 1;
+    } else {
+      cart.push({ ...product, quantity: 1 });
+    }
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+    alert("Товар добавлен в корзину!");
+  });
 }
 
 function profileClick() {
@@ -52,3 +58,8 @@ function profileClick() {
   }
 }
 profileClick();
+
+const btnToCart = document.querySelector(".cart");
+btnToCart.addEventListener('click', () => {
+  window.location.href = '/html/shop-cart.html'
+});

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="ru">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,57 +8,66 @@
     <link rel="icon" href="/favicon.svg" type="image/x-icon" />
   </head>
   <body>
-    <div class="goHome">
-      <a href="/" class="button">На главную</a>
-      <button id="changeTheme">Сменить тему</button>
-    </div>
-    <div class="left-side">
-      <h2>Мои товары</h2>
-
-      <form id="addProductForm">
-        <input
-          type="text"
-          class="title"
-          placeholder="Название товара"
-          required
-        />
-        <input type="number" class="price" placeholder="Цена" required />
-        <input
-          type="text"
-          class="description"
-          placeholder="Описание"
-          required
-        />
-        <input type="file" class="image" accept="image/*" required />
-        <button class="submit">Добавить товар</button>
-      </form>
-
-      <div class="my-products-grid" id="myProductsGrid"></div>
-
-      <button class="remove-item">Удалить все выбранные</button>
-    </div>
-
-    <div class="right-side">
-      <div class="profile-card">
+    <div class="header">
+      <div class="goHome">
+        <h2><a href="/">TECH-SHOP</a></h2>
+      </div>
+      <div class="header-right">
+        <img src="/avatar.jpeg" alt="" id="avatarBtn" />
+        <button id="changeTheme">Сменить тему</button>
         <a
           href="/html/admin.html"
           id="adminLink"
-          class="button"
+          class="admin-link"
           style="display: none"
           >Админ-панель</a
         >
-
-        <div class="result">Привет!</div>
-        <button class="rename">Изменить имя</button>
-
-        <div class="settings">
-          <span>Ваше имя:</span>
-          <input type="text" class="name" placeholder="Введите имя" />
-          <button id="saveBtn">Сохранить</button>
-        </div>
-        <button id="logoutBtn" class="logout-btn">Выйти из аккаунта</button>
       </div>
     </div>
+
+    <div class="container">
+      <div class="left-side">
+        <h2>Мои товары</h2>
+
+        <form id="addProductForm">
+          <input
+            type="text"
+            class="title"
+            placeholder="Название товара"
+            required
+          />
+          <input type="number" class="price" placeholder="Цена" required />
+          <input
+            type="text"
+            class="description"
+            placeholder="Описание"
+            required
+          />
+          <input type="file" class="image" accept="image/*" required />
+          <button class="submit">Добавить товар</button>
+        </form>
+
+        <div class="my-products-grid" id="myProductsGrid"></div>
+
+        <button class="remove-item">Удалить все выбранные</button>
+      </div>
+
+      <div class="right-side">
+        <div class="profile-card">
+          <div class="result">Привет!</div>
+          <button class="rename">Изменить имя</button>
+
+          <div class="settings">
+            <span>Ваше имя:</span>
+            <input type="text" class="name" placeholder="Введите имя" />
+            <button id="saveBtn">Сохранить</button>
+          </div>
+
+          <button id="logoutBtn" class="logout-btn">Выйти из аккаунта</button>
+        </div>
+      </div>
+    </div>
+
     <script type="module" src="../script/profile.js"></script>
     <script type="module" src="../script/products.js"></script>
     <script src="../script/theme.js"></script>

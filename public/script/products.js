@@ -98,7 +98,9 @@ function renderMyProducts(products, userId) {
     card.appendChild(checkbox);
 
     card.addEventListener("click", (e) => {
-      if (e.target.classList.contains("check")) return;
+      if (e.target.classList.contains("check")) {
+        return;
+      }
       window.location.href = `/html/product.html?id=${product.id}`;
     });
 
@@ -115,7 +117,7 @@ function renderMyProducts(products, userId) {
       const res = await fetch(`/api/products/${product.id}`, {
         method: "DELETE",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ userId: Number(userId) })
+        body: JSON.stringify({ userId: Number(userId) }),
       });
       if (res.ok) {
         card.remove();

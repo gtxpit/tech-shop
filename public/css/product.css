@@ -5,7 +5,7 @@
 }
 
 body.dark {
-  background: radial-gradient(circle at top, #2b3a4a 0%, #10151a 100%); 
+  background: radial-gradient(circle at top, #2b3a4a 0%, #10151a 100%);
 }
 body {
   font-family: Arial, Helvetica, sans-serif;
@@ -178,4 +178,25 @@ body {
   .badge {
     width: 40%;
   }
+}
+
+.cart {
+  padding: 8px 16px;
+  background-color: #f2c94c;
+  color: #1a1a1a;
+  border: none;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.cart:hover {
+  background-color: #e2b93b;
+}
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
 }

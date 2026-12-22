@@ -1,3 +1,5 @@
+import { search } from "./search.js";
+
 document.addEventListener("DOMContentLoaded", async () => {
   const grid = document.getElementById("allProductsGrid");
   const userId = localStorage.getItem("userId");
@@ -9,7 +11,6 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   const userRes = await fetch(`/api/users/${userId}`);
   const user = await userRes.json();
-
   if (!user.is_admin) {
     window.location.href = "/";
     return;
@@ -18,59 +19,69 @@ document.addEventListener("DOMContentLoaded", async () => {
   const res = await fetch("/api/products");
   const products = await res.json();
 
-  grid.innerHTML = "";
+  renderAdmin(products);
+  search(products, renderAdmin);
 
-  products.forEach((product) => {
-    const card = document.createElement("div");
-    card.className = "item";
+  function renderAdmin(list) {
+    grid.innerHTML = "";
 
-    const img = document.createElement("img");
-    img.className = "product-image";
-    img.src = product.image || "/no-photo.png";
+    list.forEach((product) => {
+      const card = document.createElement("div");
+      card.className = "item";
 
-    const title = document.createElement("h3");
-    title.className = "product-title";
-    title.textContent = product.title;
+      const img = document.createElement("img");
+      img.className = "product-image";
+      img.src = product.image || "/no-photo.png";
 
-    const price = document.createElement("p");
-    price.className = "product-price";
-    price.textContent = `${product.price} ₽`;
+      const title = document.createElement("h3");
+      title.className = "product-title";
+      title.textContent = product.title;
 
-    const delBtn = document.createElement("button");
-    delBtn.textContent = "Удалить";
-    delBtn.className = "buy-btn";
-    delBtn.addEventListener("click", async () => {
-      const ok = confirm("Удалить товар?");
-      if (!ok) return;
+      const price = document.createElement("p");
+      price.className = "product-price";
+      price.textContent = `${product.price} ₽`;
 
-      await fetch(`/api/products/${product.id}`, {
-        method: "DELETE",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ userId: Number(userId) }),
+      const delBtn = document.createElement("button");
+      delBtn.textContent = "Удалить";
+      delBtn.className = "buy-btn";
+
+      delBtn.addEventListener("click", async () => {
+        const ok = confirm("Удалить товар?");
+        if (!ok) return;
+
+        const delRes = await fetch(`/api/products/${product.id}`, {
+          method: "DELETE",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ userId: Number(userId) }),
+        });
+
+        if (delRes.ok) {
+          card.remove();
+          localStorage.removeItem("productsCache");
+          localStorage.removeItem("productsCache_time");
+        } else {
+          alert("Ошибка удаления");
+        }
       });
 
-      card.remove();
+      card.appendChild(img);
+      card.appendChild(title);
+      card.appendChild(price);
+      card.appendChild(delBtn);
+
+      card.addEventListener("click", (e) => {
+        if (e.target.classList.contains("buy-btn")) return;
+        window.location.href = `/html/product.html?id=${product.id}`;
+      });
+
+      grid.appendChild(card);
     });
 
-    card.appendChild(img);
-    card.appendChild(title);
-    card.appendChild(price);
-    card.appendChild(delBtn);
-
-    card.addEventListener("click", (e) => {
-      if (e.target.classList.contains("buy-btn")) return;
-      window.location.href = `/html/product.html?id=${product.id}`;
+    let totalPrice = 0;
+    list.forEach((p) => {
+      totalPrice += p.price;
     });
-
-    grid.appendChild(card);
-  });
-
-  const totalProducts = products.length;
-  let totalPrice = 0;
-  for (let i = 0; i < products.length; i++) {
-    totalPrice += products[i].price;
+    document.getElementById("statProducts").textContent = list.length;
+    document.getElementById("statTotal").textContent = `${totalPrice} ₽`;
   }
-
-  document.getElementById("statProducts").textContent = totalProducts;
-  document.getElementById("statTotal").textContent = `${totalPrice} ₽`;
 });
